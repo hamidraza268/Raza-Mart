@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Grocery Mart | Freshness Delivered</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #81c784;
+            --dark-color: #1b5e20;
+            --light-bg: #f9fbf9;
+            --text-dark: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Glassmorphic Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e53935;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+        }
+
+        /* Hero Section */
+        header {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        header p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .btn-shop {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-shop:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5% 2rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        /* Catalog / Shop Section */
+        .catalog-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 0.5rem;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            padding: 0.6rem 0;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .category-list li:hover {
+            color: var(--primary-color);
+        }
+
+        .products-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .inventory-counter {
+            background: var(--dark-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #f5f5f5;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-tag {
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-top: auto;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background: var(--dark-color);
+        }
+
+        /* About Us Section */
+        .about-section {
+            background: #ffffff;
+            border-top: 1px solid #eee;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-img-container {
+            width: 100%;
+            max-width: 450px;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin: 0 auto;
+            border: 5px solid white;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .owner-badge {
+            background: #edf7ed;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 2rem;
+        }
+
+        .owner-badge h4 {
+            color: var(--dark-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .owner-badge p {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .branch-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .branch-icon {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 3rem 5% 1rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        /* Cart Sidebar Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cart-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-checkout {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .catalog-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Premium Mart</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#shop">Shop Products</a></li>
+            <li><a href="#about">About Us</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Extended Hero Banner -->
+    <header>
+        <h1>Freshness, Flavor, & Convenience</h1>
+        <p>Your ultimate destination for premium quality groceries. Handpicked freshness, unmatched local selections, and instant delivery straight to your doorstep.</p>
+        <a href="#shop" class="btn-shop">Explore Our Aisles</a>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Crafting an exceptional shopping journey designed around your busy lifestyle.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚜</div>
+                <h3>Farm to Table Freshness</h3>
+                <p>We partner directly with elite local agricultural farms to ensure your produce is harvested fresh and handled with pristine care.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Lightning-Fast Delivery</h3>
+                <p>No long waits or dynamic delays. Our dedicated delivery network brings your everyday essentials within minutes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Flawless Hygiene Standard</h3>
+                <p>Every single item is thoroughly sanitized, safety-checked, and vacuum-sealed under strict food health protocols.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: #e0e0e0; margin: 0 5%;">
+
+    <!-- Shop / Catalog Section (Long Dynamic Layout) -->
+    <section id="shop">
+        <h2 class="section-title">Shop Our Inventory</h2>
+        <p class="section-subtitle">Browse through thousands of items curated systematically for your daily nutritional needs.</p>
+
+        <div class="catalog-container">
+            <!-- Left Side Filters -->
+            <aside class="sidebar">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li>🟢 All Departments</li>
+                    <li>🍎 Organic Fruits</li>
+                    <li>🥦 Fresh Vegetables</li>
+                    <li>🥛 Dairy & Eggs</li>
+                    <li>🍞 Bakery & Pastries</li>
+                    <li>🥩 Meat & Poultry</li>
+                    <li>🥤 Beverages & Juices</li>
+                    <li>🧼 Household Essentials</li>
+                </ul>
+            </aside>
+
+            <!-- Right Side Products -->
+            <div class="products-wrapper">
+                <div class="inventory-counter" id="inventoryMessage">
+                    📦 Showing featuring premium items out of our active 1,000+ mega-inventory stock!
+                </div>
+                
+                <!-- Main dynamic grid showcasing diverse placeholder items -->
+                <div class="products-grid" id="productGrid">
+                    <!-- JavaScript will load dynamic sample cards dynamically scaled for massive catalogs here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced About Us Section -->
+    <section id="about" class="about-section">
+        <h2 class="section-title">About Our Mart</h2>
+        <p class="section-subtitle">The legacy of commitment, trust, and premium supply chains.</p>
+
+        <div class="about-container">
+            <!-- Interactive Image Slot -->
+            <div class="about-img-container">
+                <!-- Replace src with your customized file path or local asset URL when ready -->
+                <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80" alt="Store Front" class="about-img">
+            </div>
+
+            <!-- Enhanced Marketing and Owner Content -->
+            <div class="about-content">
+                <h3>Bridging Quality with Accessibility</h3>
+                <p>Founded on principles of extreme customer transparency, we've transformed the traditional grocery mechanism into a modern digital platform. We maintain deep supply roots that give us unmatched access to global imports and locally organic produce alike.</p>
+                
+                <div class="owner-badge">
+                    <h4>Executive Administration</h4>
+                    <p><strong>Owner:</strong> MUHAMMAD ISMAIL</p>
+                    <p><strong>Direct Helpline:</strong> 03004677244</p>
+                    <p style="font-size: 0.9rem; color: #555; font-style: italic; margin-top: 0.5rem;">"Our promise is simple: If it isn't fresh enough for my family, it isn't ready for yours."</p>
+                </div>
+
+                <h3>Widespread Accessibility</h3>
+                <p>We serve thousands of smiling faces daily through our optimized networks distributed globally over distinct tactical areas.</p>
+                
+                <div class="branches-grid">
+                    <div class="branch-item"><span class="branch-icon">📍</span> Central Hub Station</div>
+                    <div class="branch-item"><span class="branch-icon">📍</span> Downtown Expressway Wing</div>
+                    <div class="branch-item"><span class="branch-icon">📍</span> North Suburban Hub</div>
+                    <div class="branch-item"><span class="branch-icon">📍</span> Waterfront Premium Outlet</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer UI Element -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Selected Cart</h3>
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+        </div>
+        <ul class="cart-items-list" id="cartItemsList">
+            <!-- Dynamically populated items will rest here -->
+        </ul>
+        <div class="cart-total">
+            <span>Total Value:</span>
+            <span id="cartTotalValue">Rs. 0</span>
+        </div>
+        <button class="btn-checkout" onclick="alert('Proceeding safely to secure checkout portal!')">Initialize Order Checkout</button>
+    </div>
+
+    <!-- Footer Summary Footer -->
+    <footer>
+        <p>&copy; 2026 Premium Mart Network. Engineered for Optimal Scale. All Rights Reserved.</p>
+        <p>Inquiries contact executive support at 03004677244 or visit any of our official regional branch outlets.</p>
+    </footer>
+
+    <!-- Comprehensive Component Logic Script -->
+    <script>
+        // Scalable Item Dataset Template Array
+        const sampleProducts = [
+            { id: 1, name: "Premium Royal Red Apples", price: 280, tag: "Fruits", img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80" },
+            { id: 2, name: "Fresh Hydroponic Lettuce", price: 150, tag: "Vegetables", img: "https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?auto=format&fit=crop&w=400&q=80" },
+            { id: 3, name: "Pure Organic Almond Milk 1L", price: 450, tag: "Dairy", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: "Whole Wheat Artisanal Bread", price: 180, tag: "Bakery", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" },
+            { id: 5, name: "Premium Grass-Fed Beef Cuts", price: 1250, tag: "Meat", img: "https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=400&q=80" },
+            { id: 6, name: "Cold Pressed Orange Juice", price: 320, tag: "Beverages", img: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=400&q=80" },
+            { id: 7, name: "Eco-Friendly Dishwash Gel", price: 240, tag: "Household", img: "https://images.unsplash.com/photo-1607006342411-b70f1035c639?auto=format&fit=crop&w=400&q=80" },
+            { id: 8, name: "Organic Farm Fresh Eggs (Dozen)", price: 290, tag: "Dairy", img: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        // System Variables 
+        let currentCart = [];
+
+        // Generate massive catalog array mock visually extending display capacity mimicking 1000+ environment
+        function initializeCatalogDisplay() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            // Loop multiple iterations to mimic high volume infinite grid scroll availability effortlessly
+            for(let loop = 0; loop < 3; loop++) { 
+                sampleProducts.forEach(product => {
+                    const uniqueId = product.id + (loop * 100);
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="${product.img}" alt="${product.name}" class="product-img">
+                        <div class="product-info">
+                            <span class="product-tag">${product.tag}</span>
+                            <h4 class="product-title">${product.name} ${loop > 0 ? '(Batch ' + (loop+1) + ')' : ''}</h4>
+                            <div class="product-price">Rs. ${product.price}</div>
+                            <button class="btn-add" onclick="registerCartItem('${product.name}', ${product.price})">Add to Basket</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // Action Handlers
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('open');
+        }
+
+        function registerCartItem(name, price) {
+            currentCart.push({ name, price });
+            updateCartInterface();
+        }
+
+        function updateCartInterface() {
+            document.getElementById('cartCount').innerText = currentCart.length;
+            const itemsList = document.getElementById('cartItemsList');
+            itemsList.innerHTML = '';
+            
+            let totalCost = 0;
+            currentCart.forEach((item, index) => {
+                totalCost += item.price;
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <div>
+                        <div style="font-weight:600;">${item.name}</div>
+                        <div style="color:var(--primary-color);">Rs. ${item.price}</div>
+                    </div>
+                    <span style="cursor:pointer; color:red;" onclick="removeCartItem(${index})">✕</span>
+                `;
+                itemsList.appendChild(li);
+            });
+
+            document.getElementById('cartTotalValue').innerText = 'Rs. ' + totalCost;
+        }
+
+        function removeCartItem(index) {
+            currentCart.splice(index, 1);
+            updateCartInterface();
+        }
+
+        // Run instantiation on loading
+        window.onload = initializeCatalogDisplay;
+    </script>
+</body>
+</html>
